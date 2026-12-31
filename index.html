@@ -88,14 +88,14 @@ footer{background:var(--deep);color:#dfe4ff;font-size:15px}footer .in{display:fl
   </div>
   <section class="get" id="download" aria-label="Downloads">
     <div class="os" data-os="mac"><h3>Mac</h3><p>macOS 13 or newer</p>
-      <a class="btn" href="https://github.com/zenilop-regex/velocity/releases/latest/download/Velocity-mac-apple-chip.dmg" download>Apple chip (M1 or newer)<span>30 MB</span></a>
-      <!--INTEL--><a class="btn" href="https://github.com/zenilop-regex/velocity/releases/latest/download/Velocity-mac-intel.dmg" download>Intel chip<span>31 MB</span></a><!--/INTEL-->
+      <a class="btn" href="https://github.com/zenilop-regex/velocity/releases/latest/download/Velocity-mac-apple-chip.dmg" download>Apple chip (M1 or newer)<span>29 MB</span></a>
+      <!--INTEL--><a class="btn" href="https://github.com/zenilop-regex/velocity/releases/latest/download/Velocity-mac-intel.dmg" download>Intel chip<span>30 MB</span></a><!--/INTEL-->
       <p class="help">Not sure? Choose Apple menu, About This Mac. <a href="#open-mac">First time opening it</a></p></div>
     <div class="os" data-os="windows"><h3>Windows</h3><p>Windows 10 or 11, 64-bit Intel or AMD</p>
-      <a class="btn" href="https://github.com/zenilop-regex/velocity/releases/latest/download/Velocity.exe" download>Download for Windows<span>54 MB</span></a>
+      <a class="btn" href="https://github.com/zenilop-regex/velocity/releases/latest/download/Velocity.exe" download>Download for Windows<span>53 MB</span></a>
       <p class="help">One file, nothing to install. <a href="#open-windows">First time opening it</a></p></div>
     <div class="os" data-os="android"><h3>Android</h3><p>Android 10 or newer</p>
-      <a class="btn" href="https://github.com/zenilop-regex/velocity/releases/latest/download/Velocity-android.apk" download>Download for Android<span>5 MB</span></a>
+      <a class="btn" href="https://github.com/zenilop-regex/velocity/releases/latest/download/Velocity-android.apk" download>Download for Android<span>1 MB</span></a>
       <p class="help">Open this page on the phone. <a href="#open-android">First time installing it</a></p></div>
   </section>
 </div></header>
@@ -132,10 +132,10 @@ footer{background:var(--deep);color:#dfe4ff;font-size:15px}footer .in{display:fl
   <details id="open-windows"><summary>Windows</summary><ol><li>Open Velocity.exe.</li><li>If Windows shows "Windows protected your PC", click More info, then Run anyway.</li><li>The first start takes a moment while Velocity unpacks itself. It doesn't need administrator rights.</li></ol></details>
   <details id="open-android"><summary>Android</summary><ol><li>Open the downloaded file on the phone.</li><li>Android asks whether your browser may install apps. Allow it, go back and tap Install.</li><li>You can turn that permission off again afterwards.</li></ol></details>
   <details><summary>What works together, and what is fastest</summary><ul><li>Android with Mac, Android with Windows, Mac with Windows, and Android with Android.</li><li>Full speed to a phone needs Android 17 and Wi-Fi 6 on the phone, and Wi-Fi 6 and Bluetooth on the computer. Other devices work too, but slower.</li><li>Not supported: Mac with Mac, and iPhone.</li></ul></details>
-  <details><summary>Check that your download is genuine (SHA-256)</summary><ul><li>Velocity-mac-apple-chip.dmg<br><code>b8e6a3a9958787adbd9f8001f7249e7f6107e0b473efe7fa16dcaff0aeaedc82</code></li><li>Velocity-mac-intel.dmg<br><code>e84439b980e17d29993168997ad552310765b7cc3a0f1996d87d1b22591b3b6a</code></li><li>Velocity.exe<br><code>3e4991b259675abade495bed5856d18a299bf38549d451e24353daf69da8c87e</code></li><li>Velocity-android.apk<br><code>8df8cdfcda74a69adb8f7a029fed9ef8d29df7e3dfa80f7bf2614ed07d3fcf36</code></li></ul></details>
+  <details><summary>Check that your download is genuine (SHA-256)</summary><ul><li>Velocity-mac-apple-chip.dmg<br><code>1323c77783caea5bbacef10dbb7dc693f32627a0b490b32736d1c0bf56e7e2d3</code></li><li>Velocity-mac-intel.dmg<br><code>bc389f33afa121cf39e37c5115f4a5868d0677f843a8e8e9230272b2dd1f9213</code></li><li>Velocity.exe<br><code>4ce60299bbe20aacd5c4109eb9a9790cf9d24490a114b96f295ce7a1aac2528b</code></li><li>Velocity-android.apk<br><code>dfdb5cba7f362faba6076f078a48005b7f562bc6f9456d92b671e585451f3677</code></li></ul></details>
 </div></section>
 </main>
-<footer class="band" style="padding-block:32px"><div class="in"><span>Velocity 1.35 for computers, 0.41 for Android</span><a href="licences.html">Open-source licences</a></div></footer>
+<footer class="band" style="padding-block:32px"><div class="in"><span>Velocity 1.37 for computers, 0.42 for Android</span></div></footer>
 <script>
 {
   const a=navigator.userAgent,os=/Android/.test(a)?'android':/Windows/.test(a)?'windows':/Macintosh/.test(a)&&navigator.maxTouchPoints<2?'mac':'';
