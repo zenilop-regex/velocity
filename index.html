@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velocity: send big files directly</title>
+<meta name="description" content="Free app that sends files and whole folders straight between Android phones, Macs and Windows PCs. No internet, no account, encrypted.">
+<meta name="theme-color" content="#2438c9">
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1130);--ink:light-dark(#11163f,#eef0ff);--soft:light-dark(#4b5178,#b4badf);--line:light-dark(#d9dcf0,#2b3266);--blue:#2438c9;--deep:#141b5c;--mint:#4df0c8;--link:light-dark(#2438c9,#9fb0ff);--tint:light-dark(#eceffe,#171d4d)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next","Segoe UI Variable Text","Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,84px) max(5vw,20px)}
+.in{max-width:1120px;margin:auto}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(38px,6vw,64px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;margin-bottom:28px}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0;max-width:62ch}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:8px}
+.hero{background:linear-gradient(155deg,#3d5afe,#2438c9 45%,var(--deep));color:#fff;padding-top:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;margin-bottom:clamp(28px,5vw,64px)}
+.brand img{width:40px;height:40px;border-radius:10px;box-shadow:0 0 0 1px #ffffff40}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.top p{font-size:20px;margin-top:20px;color:#dfe4ff}
+.top svg{width:100%;height:auto;display:block}
+.get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,52px);align-items:start}
+.os{background:#ffffff17;border-radius:18px;padding:22px}
+.os.mine{background:#fff;color:#11163f}
+.os p{font-size:15px;color:#dfe4ff;margin-top:6px}.os.mine p{color:#4b5178}
+.btn{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;margin-top:14px;padding:12px 18px;border-radius:12px;background:#fff;color:#141b5c;font-weight:700;text-decoration:none}
+.btn span{font-weight:500;font-size:14px;opacity:.75;white-space:nowrap}
+.btn:hover{background:var(--mint)}
+.os.mine .btn{background:#2438c9;color:#fff}.os.mine .btn:hover{background:#141b5c}
+.os .help{font-size:14px;margin-top:12px}.os .help a{color:inherit}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--link);padding-top:18px}
+.steps li::before{content:counter(s);font-size:40px;font-weight:700;color:var(--link);line-height:1}
+.steps h3{margin:10px 0 8px}.steps p,.soft{color:var(--soft)}
+.tint{background:var(--tint)}
+.bar{display:grid;grid-template-columns:210px minmax(0,1fr);gap:6px 20px;align-items:center;margin-bottom:14px}
+.bar b{font-weight:600}
+.bar div{background:var(--blue);color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;white-space:nowrap;min-width:max-content}
+.note{font-size:15px;color:var(--soft);margin-top:20px;max-width:74ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
+.two h3{margin-bottom:8px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:19px;min-height:44px}
+details ol,details ul{margin:0;padding:0 0 22px 22px;max-width:68ch}li{margin-bottom:6px}
+details>p{padding-bottom:22px}
+code{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+footer{background:var(--deep);color:#dfe4ff;font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}footer a{color:#fff}
+@media(max-width:820px){.top,.get,.steps,.two{grid-template-columns:minmax(0,1fr)}.top svg{max-width:460px;margin:auto}.bar{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero band"><div class="in">
+  <div class="brand"><img src="icon.png" alt="" width="40" height="40">Velocity</div>
+  <div class="top">
+    <div>
+      <h1>Send big files straight to the device next to you</h1>
+      <p>Velocity links Android phones, Macs and Windows PCs directly and sends files or whole folders over fast Wi-Fi. No internet, no account, no cable.</p>
+    </div>
+    <svg viewBox="0 0 520 330" role="img" aria-label="Files flying from a laptop to a phone">
+      <defs>
+        <linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9edff"/><stop offset="1" stop-color="#b9c5ff"/></linearGradient>
+        <linearGradient id="m" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4df0c8" stop-opacity="0"/><stop offset="1" stop-color="#4df0c8"/></linearGradient>
+      </defs>
+      <ellipse cx="190" cy="304" rx="185" ry="12" fill="#0b1040" opacity=".45"/><ellipse cx="447" cy="304" rx="62" ry="10" fill="#0b1040" opacity=".45"/>
+      <rect x="46" y="92" width="284" height="186" rx="16" fill="#0b1040"/><rect x="58" y="104" width="260" height="162" rx="7" fill="url(#s)"/>
+      <path d="M12 278h352l-12 20a10 10 0 0 1-9 5H33a10 10 0 0 1-9-5z" fill="#cdd6ff"/><path d="M150 278h76l-6 9h-64z" fill="#94a4f5"/>
+      <g fill="#fff"><rect x="78" y="126" width="62" height="78" rx="8"/><rect x="152" y="126" width="62" height="78" rx="8"/></g>
+      <path d="M88 190l16-24 11 14 7-9 9 19z" fill="#3d5afe"/><circle cx="125" cy="146" r="7" fill="#4df0c8"/>
+      <g stroke="#94a4f5" stroke-width="6" stroke-linecap="round"><path d="M164 146h38M164 162h38M164 178h24"/></g>
+      <rect x="78" y="222" width="136" height="10" rx="5" fill="#94a4f5"/><rect x="78" y="222" width="98" height="10" rx="5" fill="#2438c9"/>
+      <path d="M232 208C262 120 312 62 404 74" fill="none" stroke="url(#m)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M382 48l30 27-33 22" fill="none" stroke="#4df0c8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="rotate(-24 270 104)"><rect x="244" y="74" width="50" height="62" rx="8" fill="#fff"/><path d="M256 94h26M256 107h26M256 120h15" stroke="#94a4f5" stroke-width="5" stroke-linecap="round"/></g>
+      <g transform="rotate(-8 338 52)"><path d="M306 32a6 6 0 0 1 6-6h16l7 8h26a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6h-49a6 6 0 0 1-6-6z" fill="#ffd65c"/><path d="M306 44h61v28a6 6 0 0 1-6 6h-49a6 6 0 0 1-6-6z" fill="#ffe594"/></g>
+      <rect x="392" y="104" width="110" height="198" rx="20" fill="#0b1040"/><rect x="400" y="112" width="94" height="182" rx="13" fill="url(#s)"/><circle cx="447" cy="123" r="4" fill="#0b1040"/>
+      <circle cx="447" cy="190" r="27" fill="#2438c9"/><path d="M434 191l9 9 17-19" fill="none" stroke="#4df0c8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="418" y="238" width="58" height="8" rx="4" fill="#94a4f5"/><rect x="426" y="254" width="42" height="8" rx="4" fill="#b9c5ff"/>
+    </svg>
+  </div>
+  <section class="get" id="download" aria-label="Downloads">
+    <div class="os" data-os="mac"><h3>Mac</h3><p>macOS 13 or newer</p>
+      <a class="btn" href="https://github.com/zenilop-regex/velocity/releases/latest/download/Velocity-mac-apple-chip.dmg" download>Apple chip (M1 or newer)<span>30 MB</span></a>
+      <!--INTEL--><a class="btn" href="https://github.com/zenilop-regex/velocity/releases/latest/download/Velocity-mac-intel.dmg" download>Intel chip<span>31 MB</span></a><!--/INTEL-->
+      <p class="help">Not sure? Choose Apple menu, About This Mac. <a href="#open-mac">First time opening it</a></p></div>
+    <div class="os" data-os="windows"><h3>Windows</h3><p>Windows 10 or 11, 64-bit Intel or AMD</p>
+      <a class="btn" href="https://github.com/zenilop-regex/velocity/releases/latest/download/Velocity.exe" download>Download for Windows<span>54 MB</span></a>
+      <p class="help">One file, nothing to install. <a href="#open-windows">First time opening it</a></p></div>
+    <div class="os" data-os="android"><h3>Android</h3><p>Android 10 or newer</p>
+      <a class="btn" href="https://github.com/zenilop-regex/velocity/releases/latest/download/Velocity-android.apk" download>Download for Android<span>5 MB</span></a>
+      <p class="help">Open this page on the phone. <a href="#open-android">First time installing it</a></p></div>
+  </section>
+</div></header>
+<main>
+<section class="band"><div class="in"><h2>One scan, then send</h2>
+  <ol class="steps">
+    <li><h3>Open Velocity on both devices</h3><p>Leave Wi-Fi and Bluetooth on. You don't need to join a network or set up a hotspot.</p></li>
+    <li><h3>Scan the code</h3><p>The computer shows a QR code. On the phone, tap Connect to a computer and scan it. To link a Mac and a PC, scan both codes with the phone or type a short code.</p><p style="margin-top:10px">Between two Android phones, tap Receive on one. On the other, tap Send files and scan the code.</p></li>
+    <li><h3>Send files, folders or text</h3><p>Choose as many files as you like. The other side accepts once, and folders arrive with everything in its place. When a computer is connected, Text also shows what you type on the other device as you type.</p></li>
+  </ol></div></section>
+<section class="band tint" id="speed"><div class="in"><h2>The fastest we have measured so far</h2>
+  <div class="bar"><b>PC to Android phone</b><div style="width:100%">109 MB/s</div></div>
+  <div class="bar"><b>Android phone to computer</b><div style="width:95%">104 MB/s</div></div>
+  <div class="bar"><b>Mac to Android phone</b><div style="width:93%">101 MB/s</div></div>
+  <div class="bar"><b>Mac to PC</b><div style="width:84%">92 MB/s</div></div>
+  <div class="bar"><b>PC to Mac</b><div style="width:75%">82 MB/s</div></div>
+  <div class="bar"><b>Android phone to Android phone (on low&#8209;end devices)</b><div style="width:39%">42 MB/s, steady</div></div>
+  <p class="note">These are our best results, not a promise. Each is the average over one large file, from our own tests in December 2026 with an Android 17 phone, an older Android phone, a Mac and a PC close together. PC to Android phone was steady in three test runs: typically 89 MB/s, and above 70 MB/s for 95% of the time. Many other runs with a computer were slower, often between 60 and 95 MB/s. Phone to phone was steady in our test: typically 44 MB/s, and above 33 MB/s for 95% of the time. The receiving phone only had Wi-Fi 5. Between two phones with Wi-Fi 6, we estimate up to about 80 MB/s.</p>
+  <div class="two" style="margin-top:36px">
+    <div><h3>How far it reaches</h3><p class="soft">It works best with both devices in the same room. Distance and walls slow it down and can end the connection. We haven't measured a maximum range, so we don't name one.</p></div>
+    <div><h3>What helps most</h3><p class="soft">Keep the devices close together and plug in your laptop. Full speed to a phone needs Android 17 and Wi-Fi 6 on the phone, and Wi-Fi 6 and Bluetooth on the computer.</p></div>
+  </div>
+  </div></section>
+<section class="band"><div class="in"><h2>Built to be fast and private</h2>
+  <div class="two">
+    <div><h3>Only your two devices</h3><p class="soft">Files go straight from one device to the other. They are never uploaded, and Velocity has no server.</p></div>
+    <div><h3>Always encrypted</h3><p class="soft">Every transfer is encrypted. Only a device that has your code can connect.</p></div>
+    <div><h3>Checked on arrival</h3><p class="soft">Every file is checked when it arrives. If the connection breaks, Velocity tries to continue where it stopped.</p></div>
+    <div><h3>You decide</h3><p class="soft">No file arrives until you tap Accept, and you can cancel any single file in a batch. Text you type is not saved or logged.</p></div>
+  </div></div></section>
+<section class="band tint"><div class="in"><h2>Opening it the first time</h2>
+  <p class="soft" style="margin-bottom:24px">Velocity is new and not registered with Apple, Microsoft or Google yet, so your device asks before opening it. Only continue if you downloaded it from this page.</p>
+  <details id="open-mac"><summary>Mac</summary><ol><li>Open the downloaded file and drag Velocity onto Applications.</li><li>Open Velocity from Applications. macOS says it could not verify it. Click Done.</li><li>Open System Settings, then Privacy &amp; Security. Scroll down and click Open Anyway next to Velocity.</li><li>Allow Bluetooth and the local network when macOS asks. Velocity needs them to find your phone.</li></ol></details>
+  <details id="open-windows"><summary>Windows</summary><ol><li>Open Velocity.exe.</li><li>If Windows shows "Windows protected your PC", click More info, then Run anyway.</li><li>The first start takes a moment while Velocity unpacks itself. It doesn't need administrator rights.</li></ol></details>
+  <details id="open-android"><summary>Android</summary><ol><li>Open the downloaded file on the phone.</li><li>Android asks whether your browser may install apps. Allow it, go back and tap Install.</li><li>You can turn that permission off again afterwards.</li></ol></details>
+  <details><summary>What works together, and what is fastest</summary><ul><li>Android with Mac, Android with Windows, Mac with Windows, and Android with Android.</li><li>Full speed to a phone needs Android 17 and Wi-Fi 6 on the phone, and Wi-Fi 6 and Bluetooth on the computer. Other devices work too, but slower.</li><li>Not supported: Mac with Mac, and iPhone.</li></ul></details>
+  <details><summary>Check that your download is genuine (SHA-256)</summary><ul><li>Velocity-mac-apple-chip.dmg<br><code>b8e6a3a9958787adbd9f8001f7249e7f6107e0b473efe7fa16dcaff0aeaedc82</code></li><li>Velocity-mac-intel.dmg<br><code>e84439b980e17d29993168997ad552310765b7cc3a0f1996d87d1b22591b3b6a</code></li><li>Velocity.exe<br><code>3e4991b259675abade495bed5856d18a299bf38549d451e24353daf69da8c87e</code></li><li>Velocity-android.apk<br><code>8df8cdfcda74a69adb8f7a029fed9ef8d29df7e3dfa80f7bf2614ed07d3fcf36</code></li></ul></details>
+</div></section>
+</main>
+<footer class="band" style="padding-block:32px"><div class="in"><span>Velocity 1.35 for computers, 0.41 for Android</span><a href="licences.html">Open-source licences</a></div></footer>
+<script>
+{
+  const a=navigator.userAgent,os=/Android/.test(a)?'android':/Windows/.test(a)?'windows':/Macintosh/.test(a)&&navigator.maxTouchPoints<2?'mac':'';
+  if(os)document.querySelector(`[data-os=${os}]`).classList.add('mine');
+  const open=()=>{const d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};
+  addEventListener('hashchange',open);open();
+  document.querySelectorAll('a[href^="#open"]').forEach(l=>l.addEventListener('click',()=>setTimeout(open)));
+}
+</script>
+</body>
+</html>
